@@ -35,7 +35,7 @@ log/
 *.MOV
 
 # Data files (too large)
-/data/experiment/raw/
+/code/project/learn/data/experiment/raw/
 
 # Book pdfs and assignment images (too large)
 /reading/
