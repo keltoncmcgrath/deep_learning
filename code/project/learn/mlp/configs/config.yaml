@@ -1,0 +1,26 @@
+data:
+  # Paths are relative to this config file unless absolute.
+  data_paths:
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight2_2026-12-04.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight4_2026-12-04.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight5_2026-12-07.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight6_2026-12-07.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight7_2026-12-07.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight8_2026-12-08.npz
+    # - /home/kelton/deep_learning/code/project/learn/data/sim/training_data_noisy.npz
+    # Add further dataset paths here to train on multiple flights.
+  batch_size: 256
+  seed: 0
+
+gaussian:
+  model:
+    model_path: /home/kelton/deep_learning/code/project/learn/checkpoints/mlp/exp_flights_245678.pth
+    input_dim: 12
+    output_dim: 6
+    hidden_dim: 128
+    num_hidden_layers: 5  # number of Linear + SiLU blocks in the shared backbone
+    variance_floor: 1.0e-6  # variance in standardized target units
+  train:
+    epochs: 200
+    learn_rate: 1.0e-3
+    device: auto

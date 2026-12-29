@@ -1,0 +1,62 @@
+sin_data:
+  train:
+    n_train: 1000                 # number of training data points
+    x_range: [-3.0, 3.0]          # range of training data
+    gap: None                     # range of gap in training data
+    gap_frac: 0.0                 # fraction of data points to include in gap range
+    batch_size: 100               # training batch size
+    seed: 0                       # rng seed
+  test:
+    n_test: 1000                  # number of test points
+    x_test_range: [-7.0, 7.0]     # range of test data
+  
+ackermann_data:
+  train:
+    n_train: 20000                # number of training data points
+    wheelbase: 1.5                # distance between front and back wheels
+    steer_range: [-0.4, 0.4]      # range of steering angles
+    v_range: [0.2, 5.0]           # range of velocities
+    area: 10.0                    # one side of the square test area
+    dt: 0.1                       # change in time
+    pos_noise: 0.02               # position noise standard deviation
+    yaw_noise: 0.01               # yaw noise standard deviation
+    batch_size: 256               # training batch size
+    seed: 0                       # rng seed
+  test:
+    n_test: 5000                  # number of test points
+
+single_pnn:
+  model:
+    model_path: /home/kelton/deep_learning/code/ensembles/training/single_pnn.pth
+    input_dim: 1
+    output_dim: 1
+    hidden_dim: 64
+  train:
+    epochs: 500
+    learn_rate: 1e-4
+
+mc_dropout:
+  model:
+    model_path: /home/kelton/deep_learning/code/ensembles/training/mc_dropout.pth
+    input_dim: 1
+    output_dim: 1
+    hidden_dim: 128
+    p: 0.5
+  train:
+    epochs: 4000
+    learn_rate: 1e-4
+  eval:
+    T: 100
+
+ackermann_mc_dropout:
+  model:
+    model_path: /home/kelton/deep_learning/code/ensembles/training/ackermann_mc_dropout.pth
+    input_dim: 8
+    output_dim: 2
+    hidden_dim: 128
+    p: 0.5
+  train:
+    epochs: 20000
+    learn_rate: 1e-4
+  eval:
+    T: 1000

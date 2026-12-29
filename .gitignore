@@ -1,0 +1,42 @@
+# Python virtual environments
+.venv/
+venv/
+.torch/
+.tf/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Python packaging
+*.egg-info/
+dist/
+
+# ROS 2 generated directories
+build/
+install/
+log/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
+.DS_Store
+
+# Results videos
+*.mp4
+*.MOV
+
+# Data files (too large)
+/data/experiment/raw/
+
+# Book pdfs and assignment images (too large)
+/reading/
+/assignments/

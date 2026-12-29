@@ -1,0 +1,27 @@
+data:
+  # Paths are relative to this config file unless absolute.
+  # List one or more .npz files. Use the same list for simulation or experimental data.
+  data_paths:
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight2_2026-12-04.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight4_2026-12-04.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight5_2026-12-07.npz
+    - /home/kelton/deep_learning/code/project/learn/data/experiment/processed/raptor04_flight6_2026-12-07.npz
+    # - /home/kelton/deep_learning/code/project/learn/data/sim/training_data_noisy.npz
+  batch_size: 256
+  seed: 0
+
+mc_dropout:
+  model:
+    model_path: /home/kelton/deep_learning/code/project/learn/checkpoints/mc_dropout/exp_3layer_128nodes_500epochs.pth
+    input_dim: 12
+    output_dim: 6
+    hidden_dim: 128
+    num_hidden_layers: 3
+    dropout_probability: 0.10
+    variance_floor: 1.0e-6  # variance in standardized target units
+  train:
+    epochs: 500
+    learn_rate: 1.0e-3
+    device: auto
+  eval:
+    num_samples: 100  # number of stochastic forward passes

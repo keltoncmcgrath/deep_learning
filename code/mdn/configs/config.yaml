@@ -1,0 +1,84 @@
+sin_data:
+  n: 10000
+  batch_size: 100
+  period: 5.0
+  noise_std: 1.0
+  seed: 42
+
+robot_data:
+  n: 5000
+  batch_size: 1000
+  L1: 2.0
+  L2: 1.0
+  noise_std: 0.1
+  seed: 0
+
+deterministic:
+  model:
+    model_path: /home/kelton/deep_learning/code/mdn/training/deterministic_siso.pth
+    input_dim: 1
+    output_dim: 1
+    hidden_dim: 64
+  train:
+    epochs: 200
+    learn_rate: 1e-4
+
+mdn_siso_1:
+  model:
+    model_path: /home/kelton/deep_learning/code/mdn/training/mdn_siso_1.pth
+    input_dim: 1
+    output_dim: 1
+    hidden_dim: 64
+    low_rank_dim: 1
+    num_gauss: 1
+  train:
+    epochs: 500
+    learn_rate: 1e-4
+
+mdn_siso_2:
+  model:
+    model_path: /home/kelton/deep_learning/code/mdn/training/mdn_siso_2.pth
+    input_dim: 1
+    output_dim: 1
+    hidden_dim: 64
+    low_rank_dim: 1
+    num_gauss: 2
+  train:
+    epochs: 600
+    learn_rate: 1e-4
+
+mdn_siso_3:
+  model:
+    model_path: /home/kelton/deep_learning/code/mdn/training/mdn_siso_3.pth
+    input_dim: 1
+    output_dim: 1
+    hidden_dim: 64
+    low_rank_dim: 1
+    num_gauss: 3
+  train:
+    epochs: 1500
+    learn_rate: 1e-4
+
+mdn_siso_4:
+  model:
+    model_path: /home/kelton/deep_learning/code/mdn/training/mdn_siso_4.pth
+    input_dim: 1
+    output_dim: 1
+    hidden_dim: 64
+    low_rank_dim: 1
+    num_gauss: 4
+  train:
+    epochs: 1500
+    learn_rate: 1e-4
+
+mdn_mimo:
+  model:
+    model_path: /home/kelton/deep_learning/code/mdn/training/mdn_mimo.pth
+    input_dim: 2
+    output_dim: 4
+    hidden_dim: 256 #128
+    low_rank_dim: 1 #1
+    num_gauss: 2
+  train:
+    epochs: 10000 #3000
+    learn_rate: 1e-4

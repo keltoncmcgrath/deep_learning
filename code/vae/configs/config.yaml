@@ -1,0 +1,58 @@
+bimodal_sin:
+  n: 5000             # number of training data points
+  x_range: [-2, 2]    # range of inputs
+  mag: 1              # magnitude of sin wave
+  period: 4           # period of sin wave
+  noise_std: 1.0e-1   # injected noise std
+  batch_size: 100     # training batch size
+
+robot_data:
+  n: 10000            # number of training data points
+  L: [1, 1, 1]        # link lengths [L1, L2, L3]
+  noise_std: 1.0e-1   # injected noise std
+  batch_size: 100     # training batch size
+
+sin_dimensions:
+  z_dim: 1            # dimensions of latent space
+  condition_dim: 1    # dimension of context space (input)
+  output_dim: 1       # dimension of output space
+  gauss_dim: 2        # dimension of gauss predictions (mean, var)
+
+sin_models:
+  prior:
+    model_path: /home/kelton/deep_learning/code/vae/training/sin_prior.pth
+    hidden_dim: 64
+  encoder:
+    model_path: /home/kelton/deep_learning/code/vae/training/sin_encoder.pth
+    hidden_dim: 64
+  decoder:
+    model_path: /home/kelton/deep_learning/code/vae/training/sin_decoder.pth
+    hidden_dim: 64
+  train:
+    epochs: 1000
+    learn_rate: 1.0e-4
+    beta_final: 1.0
+    warmup_epochs: 100
+    loss_path: /home/kelton/deep_learning/code/vae/training/sin_loss_data.txt
+
+robot_dimensions:
+  z_dim: 2            # dimensions of latent space
+  condition_dim: 2    # dimension of context space (input)
+  gen_output_dim: 6   # dimension of generated output space (vae output)
+
+robot_models:
+  prior:
+    model_path: /home/kelton/deep_learning/code/vae/training/robot_prior_z2.pth
+    hidden_dim: 64
+  encoder:
+    model_path: /home/kelton/deep_learning/code/vae/training/robot_encoder_z2.pth
+    hidden_dim: 64
+  decoder:
+    model_path: /home/kelton/deep_learning/code/vae/training/robot_decoder_z2.pth
+    hidden_dim: 64
+  train:
+    epochs: 1000
+    learn_rate: 1.0e-4
+    beta_final: 2.0
+    warmup_epochs: 175
+    loss_path: /home/kelton/deep_learning/code/vae/training/robot_loss_data_z2.txt

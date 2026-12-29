@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot
+  name="ground">
+  <link
+    name="ground">
+    <inertial>
+      <mass value="0.0"/>
+      <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 -0.05"/>
+      <geometry>
+        <!-- <mesh filename="C:/Users/kelto/OneDrive - University of Utah/DARC/Modeling/Quadcopter/Simulation/quad_model/obj/plane.obj" scale="1 1 1"/> -->
+        <mesh filename="../obj/plane.obj" scale="1.0 1.0 1.0"/>
+      </geometry>
+      <material
+        name="">
+        <!-- <texture filename="C:/Users/kelto/OneDrive - University of Utah/DARC/Modeling/Quadcopter/Code/quad_model/textures/white_paper.jpg"/> -->
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+  </link>
+</robot>

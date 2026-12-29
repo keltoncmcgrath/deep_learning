@@ -1,0 +1,45 @@
+multi_gauss:
+  n: 10000             # number of training samples
+  num_components: 8    # number of Gaussian components
+  variance: 0.05       # isotropic variance of each component
+  radius: 5.0          # distance from origin to component means
+  batch_size: 100      # training batch size
+  seed: 42             # rng seed
+
+inverse_kinematics:
+  n: 25000             # number of training samples
+  L: [1, 1, 1]         # lengths of the three robot arm links
+  noise_std: 0.1       # position noise standard deviation
+  batch_size: 100      # training batch size
+  seed: 42             # rng seed
+
+flow_matching:
+  model:
+    model_path: training/multi_gauss_flow.pth  # checkpoint path relative to assignment directory
+    input_dim: 11          # 2 point dimensions + 1 time dimension + 8 conditions
+    output_dim: 2          # dimension of predicted velocity
+    hidden_dim: 64         # number of neurons in each hidden layer
+    num_hidden_layers: 2   # number of hidden layers
+  train:
+    epochs: 200            # number of training epochs
+    learn_rate: 1.0e-3     # Adam learning rate
+  validation:
+    num_samples: 500       # generated samples per condition
+    num_steps: 100         # Euler integration steps
+    seed: 42               # validation rng seed
+
+robot_flow_matching:
+  model:
+    model_path: training/robot_flow_4layer_128node.pth  # inverse kinematics checkpoint
+    input_dim: 9           # 6 joint values + 1 time value + 2 position coordinates
+    output_dim: 6          # predicted velocity for joint sine/cosine values
+    hidden_dim: 128        # number of neurons in each hidden layer
+    num_hidden_layers: 8   # number of hidden layers
+  train:
+    epochs: 5000           # number of training epochs
+    learn_rate: 1.0e-4     # Adam learning rate
+  validation:
+    target: [2.0, 1.0]     # desired end-effector position
+    num_samples: 5         # number of robot configurations
+    num_steps: 100         # Euler integration steps
+    seed: 42               # validation rng seed
